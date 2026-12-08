@@ -1,6 +1,6 @@
 {
   "name": "joplin-plugin-completed-mover",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Move editor selections to configured completed notes with headers and per-notebook targets.",
   "scripts": {
     "dist": "webpack --env joplin-plugin-config=buildMain && webpack --env joplin-plugin-config=buildExtraScripts && webpack --env joplin-plugin-config=createArchive",

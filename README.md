@@ -4,7 +4,7 @@
 
 For the current Completed Mover workflow, use [`completed-mover/dist/`](completed-mover/dist/) as the Joplin development plugin path. The plugin ID is `com.codex.completedMover`, which retains the existing Completed Mover settings and notebook mappings.
 
-The Completed Mover source is under [`completed-mover/`](completed-mover/) on `main`. Version 1.0.1 builds on the recovered 1.0.0 release from [GitHub's `docbased-build` commit `c0ab727`](https://github.com/esverd/Joplin-Auto-Appender/commit/c0ab727513979dacc07fb7b849ab9b788bc773a5). Install the locked dependencies and build with `npm ci --prefix completed-mover`. To rebuild with dependencies already installed, run `npm run dist --prefix completed-mover`. See the [Completed Mover README](completed-mover/README.md) for usage.
+The Completed Mover source is under [`completed-mover/`](completed-mover/) on `main`. It builds on the recovered 1.0.0 release from [GitHub's `docbased-build` commit `c0ab727`](https://github.com/esverd/Joplin-Auto-Appender/commit/c0ab727513979dacc07fb7b849ab9b788bc773a5). Install the locked dependencies and build with `npm ci --prefix completed-mover`. To rebuild with dependencies already installed, run `npm run dist --prefix completed-mover`. See the [Completed Mover README](completed-mover/README.md) for usage.
 
 The root `dist/` on `main` contains the separate Auto Appender plugin (`com.sverd.autoappender`), with its own settings and Markdown editor bridge.
 

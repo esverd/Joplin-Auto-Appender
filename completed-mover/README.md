@@ -20,19 +20,18 @@ All commands appear in the command palette (`Ctrl+Shift+P`) and the keyboard sho
 | `Completed Mover: Clear notebook destination` | Remove the per-notebook mapping for the current/selected note. |
 | `Completed Mover: Set this note as global destination` | Sets the clicked/current note as the global completed note and disables per-notebook routing. |
 
-The default shortcut is `Ctrl+Alt+M` (`Cmd+Option+M` on macOS). To change it, open **Tools → Options → Keyboard Shortcuts** and search for **Move selection to completed note**.
+The default shortcut is `Ctrl+Alt+F` (`Cmd+Option+F` on macOS). To change it, open **Tools → Options → Keyboard Shortcuts** and search for **Move selection to completed note**.
 
 ## Settings
 The plugin adds a **Completed Mover** section under **Tools → Options → Plugins** with:
 
 - **Enable per-notebook destinations** – toggle between per-notebook mapping and a single global note.
 - **Auto-create missing notebook targets** – automatically create a `Completed Items` note inside a notebook the first time you move content from it.
-- **Add header before moved snippet** plus template and date format controls.
 - **Fallback when nothing selected** – choose between “do nothing”, “current line”, or “current task block”.
 - **Mark moved tasks complete** – flip `- [ ]` to `- [x]` as items move.
 - **Show completion notifications** – toast confirmation toggle.
 
-Advanced options expose the stored global note ID (useful if you prefer editing IDs manually).
+Select **Show Advanced Settings** for the header toggle, template, date format, and blank line options. The stored global note ID is also under Advanced Settings.
 
 ## Workflow Overview
 1. Highlight text in either editor. In Markdown, you can also place the caret on a line and use the fallback setting.

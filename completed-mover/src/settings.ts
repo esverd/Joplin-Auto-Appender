@@ -23,11 +23,18 @@ export type FallbackBehavior = 'selection' | 'line' | 'task';
 export const DEFAULT_HEADER_TEMPLATE = '### {{date}} — from "{{title}}"';
 export const DEFAULT_DATE_FORMAT = 'yyyy-MM-dd';
 export const DEFAULT_FALLBACK: FallbackBehavior = 'line';
+export const DEFAULT_MOVE_SHORTCUT = process.platform === 'darwin' ? 'Cmd+Option+F' : 'Ctrl+Alt+F';
+export const MOVE_COMMAND_LABEL = 'Move selection to completed note';
 
 export async function registerSettings(): Promise<void> {
   await joplin.settings.registerSection(SETTINGS_SECTION, {
     label: 'Completed Mover',
-    description: 'Configure destinations, headers, and behaviour. Tip: assign a hotkey via Tools -> Options -> Keyboard Shortcuts (search for "Move selection to completed note").',
+    description: [
+      `Select text and press ${DEFAULT_MOVE_SHORTCUT} to move it. To change the shortcut, search for “${MOVE_COMMAND_LABEL}” in Tools → Options → Keyboard Shortcuts.`,
+      'To choose a notebook destination, open the destination note and select Tools → Completed Mover: Use this note as notebook destination.',
+      `To restore moved text, press ${process.platform === 'darwin' ? 'Cmd+Z' : 'Ctrl+Z'} in the source note. The destination copy stays in place.`,
+      'Header options are under Show Advanced Settings.',
+    ].join(' '),
     iconName: 'fas fa-check-double'
   });
 
@@ -47,7 +54,7 @@ export async function registerSettings(): Promise<void> {
       section: SETTINGS_SECTION,
       public: true,
       label: 'Enable per-notebook destinations',
-      description: 'If enabled, each notebook can have its own completed note. A Tools menu / context menu command sets mappings.'
+      description: 'Use the destination assigned to the source notebook.'
     },
     [SettingKeys.AutoCreateNotebookTargets]: {
       value: true,
@@ -70,6 +77,7 @@ export async function registerSettings(): Promise<void> {
       type: SettingItemType.Bool,
       section: SETTINGS_SECTION,
       public: true,
+      advanced: true,
       label: 'Add header before moved snippet',
       description: 'Prepends a templated header before the moved text.'
     },
@@ -78,6 +86,7 @@ export async function registerSettings(): Promise<void> {
       type: SettingItemType.String,
       section: SETTINGS_SECTION,
       public: true,
+      advanced: true,
       label: 'Header template',
       description: 'Use placeholders {{date}}, {{title}}, {{notebook}}.'
     },
@@ -86,6 +95,7 @@ export async function registerSettings(): Promise<void> {
       type: SettingItemType.String,
       section: SETTINGS_SECTION,
       public: true,
+      advanced: true,
       label: 'Header date format',
       description: 'Formatting tokens supported: yyyy, yy, MM, dd, HH, mm, ss.'
     },
@@ -94,6 +104,7 @@ export async function registerSettings(): Promise<void> {
       type: SettingItemType.Bool,
       section: SETTINGS_SECTION,
       public: true,
+      advanced: true,
       label: 'Blank line after header',
       description: 'Insert a blank line between the header and the moved snippet.'
     },
@@ -103,7 +114,7 @@ export async function registerSettings(): Promise<void> {
       section: SETTINGS_SECTION,
       public: true,
       label: 'Fallback when nothing selected',
-      description: 'What should be moved when the selection is empty: the current line or the surrounding task block.',
+      description: 'In the Markdown editor, choose what to move when no text is selected. The Rich Text editor requires a selection.',
       isEnum: true,
       options: {
         selection: 'Do nothing (require selection)',

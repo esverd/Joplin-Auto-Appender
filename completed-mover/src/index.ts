@@ -6,6 +6,8 @@ import {
 } from 'api/types';
 import {
   registerSettings,
+  DEFAULT_MOVE_SHORTCUT,
+  MOVE_COMMAND_LABEL,
   getNotebookTargetMap,
   setNotebookTarget,
   removeNotebookTarget,
@@ -79,7 +81,7 @@ async function registerContentScript(): Promise<void> {
 async function registerCommands(): Promise<void> {
   await joplin.commands.register({
     name: COMMAND_MOVE,
-    label: 'Move selection to completed note',
+    label: MOVE_COMMAND_LABEL,
     execute: async () => {
       if (movingSelection) return;
       movingSelection = true;
@@ -121,7 +123,7 @@ async function registerCommands(): Promise<void> {
 
 async function registerMenus(): Promise<void> {
   await joplin.views.menuItems.create('completedMover.moveSelection.menu', COMMAND_MOVE, MenuItemLocation.Tools, {
-    accelerator: process.platform === 'darwin' ? 'Cmd+Option+M' : 'Ctrl+Alt+M',
+    accelerator: DEFAULT_MOVE_SHORTCUT,
   });
   await joplin.views.menuItems.create('completedMover.setNotebookTarget.tools', COMMAND_SET_NOTEBOOK_TARGET, MenuItemLocation.Tools);
   await joplin.views.menuItems.create('completedMover.setNotebookTarget.menu', COMMAND_SET_NOTEBOOK_TARGET, MenuItemLocation.NoteListContextMenu);
